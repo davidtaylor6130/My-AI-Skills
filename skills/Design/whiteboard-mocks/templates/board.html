@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board</title>
+<!-- Local whiteboard for a mock round. mocks.cjs layout copies this to <round>/board/board.html and fills the JSON below.
+     Drag to move, wheel or pinch to zoom. Like and Dislike pens mark mockups; Copy votes gives a list to paste to the agent;
+     marks stay in this browser (localStorage) and Save marks downloads them as marks.json. Opens from disk, no server. -->
+<style>
+:root{--ui:#fff;--ink:#18181B;--sub:#52525B;--like:#2E9E5B;--dislike:#C8553D}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#EEF0F2;font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+#vp{position:fixed;inset:0;cursor:grab;touch-action:none}#vp.pen{cursor:crosshair}#vp.drag{cursor:grabbing}
+#b{position:absolute;left:0;top:0;transform-origin:0 0}#b>*{position:absolute}
+#b img{display:block;user-select:none;-webkit-user-drag:none}
+.box{border:3px solid #B8BEC4;border-radius:28px;background:#ffffff80}.box>span{position:absolute;top:-46px;left:24px;font:600 32px system-ui}
+.title{font:700 120px/1.1 system-ui;white-space:nowrap}.small{font-size:16px;line-height:1.35}.small b{font-weight:700}
+svg#ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:var(--ui);border-radius:12px;box-shadow:0 2px 12px #0003;z-index:2}
+#bar button{border:0;background:none;font:inherit;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--ink);min-height:36px}
+#bar button:hover{background:#F1F2F3}#bar button.on{background:var(--ink);color:#fff}#bar i{width:1px;background:#E4E4E7;margin:4px 2px}
+#bar .like.on{background:var(--like)}#bar .dislike.on{background:var(--dislike)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .2s;z-index:3}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button data-tool="hand" class="on" title="Move (H)">Move</button>
+  <button data-tool="like" class="like" title="Like pen (L)">Like</button>
+  <button data-tool="dislike" class="dislike" title="Dislike pen (D)">Dislike</button><i></i>
+  <button id="undo" title="Undo last mark">Undo</button>
+  <button id="fit" title="Fit all (F)">Fit</button><i></i>
+  <button id="votes" title="Copy the votes as text">Copy votes</button>
+  <button id="save" title="Download marks.json">Save marks</button>
+</div>
+<div id="vp"><div id="b"></div></div>
+<div id="toast"></div>
+<script id="board" type="application/json">/*BOARD*/</script>
+<script>
+const B = JSON.parse(document.getElementById('board').textContent), vp = document.getElementById('vp'), b = document.getElementById('b');
+const key = 'mocks-marks:' + B.title, esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+document.title = B.title;
+// Draw the elements in board points; images are paths relative to the round dir, and this file sits in <round>/board/.
+b.innerHTML = B.elements.map(e => {
+  const s = `left:${e.x}px;top:${e.y}px`;
+  if (e.type === 'image') return `<img src="../${encodeURI(e.src)}" alt="${esc(e.alt)}" style="${s};width:${e.w}px;height:${e.h}px">`;
+  if (e.type === 'container') return `<div class="box" style="${s};width:${e.w}px;height:${e.h}px"><span>${esc(e.text)}</span></div>`;
+  return `<div class="${e.size || 'small'}" style="${s};width:${e.wrap || 2000}px">${md(e.text)}</div>`;
+}).join('') + '<svg id="ink" width="1" height="1"></svg>';
+const ink = document.getElementById('ink');
+let view = { x: 40, y: 80, z: .1 }, tool = 'hand', marks = JSON.parse(localStorage.getItem(key) || '[]'), cur = null, drag = null;
+const apply = () => b.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
+const toBoard = e => ({ x: (e.clientX - view.x) / view.z, y: (e.clientY - view.y) / view.z });
+const pathOf = m => 'M' + m.pts.map(p => p.x.toFixed(0) + ' ' + p.y.toFixed(0)).join('L');
+const drawInk = () => ink.innerHTML = marks.map(m => `<path d="${pathOf(m)}" fill="none" style="stroke:var(--${m.mark})" stroke-width="${m.w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+const save = () => { localStorage.setItem(key, JSON.stringify(marks)); drawInk(); };
+const toast = t => { const o = document.getElementById('toast'); o.textContent = t; o.style.opacity = 1; clearTimeout(o.t); o.t = setTimeout(() => o.style.opacity = 0, 1600); };
+function fit() {
+  const xs = B.elements.flatMap(e => [e.x, e.x + (e.w || e.wrap || 600)]), ys = B.elements.flatMap(e => [e.y, e.y + (e.h || 150)]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  view.z = Math.min((innerWidth - 80) / w, (innerHeight - 120) / h); view.x = 40 - x0 * view.z; view.y = 80 - y0 * view.z; apply();
+}
+// Which mockup a mark is on: the unit under the centre of the mark's bounding box.
+function votes() {
+  const out = new Map();
+  for (const m of marks) {
+    const xs = m.pts.map(p => p.x), ys = m.pts.map(p => p.y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const u = (B.units || []).find(u => cx >= u.x && cx <= u.x + u.w && cy >= u.y && cy <= u.y + u.h);
+    if (u) out.set(u.id, m.mark);                       // the latest mark on a mockup wins
+  }
+  return [...out].map(([id, mark]) => ({ id, mark }));
+}
+const setTool = t => { tool = t; document.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x.dataset.tool === t)); vp.classList.toggle('pen', t !== 'hand'); };
+document.querySelectorAll('[data-tool]').forEach(x => x.onclick = () => setTool(x.dataset.tool));
+document.getElementById('undo').onclick = () => { marks.pop(); save(); };
+document.getElementById('fit').onclick = fit;
+document.getElementById('votes').onclick = async () => {
+  const v = votes(), text = v.length ? v.map(x => `${x.id} ${x.mark}`).join('\n') : 'No marks on any mockup yet.';
+  try { await navigator.clipboard.writeText(text); toast(`Copied ${v.length} votes`); } catch { prompt('Copy the votes:', text); }
+};
+document.getElementById('save').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ title: B.title, votes: votes(), marks }, null, 1)], { type: 'application/json' }));
+  a.download = 'marks.json'; a.click();
+};
+vp.onpointerdown = e => {
+  vp.setPointerCapture(e.pointerId);
+  if (tool === 'hand' || e.button === 1) { drag = { x: e.clientX - view.x, y: e.clientY - view.y }; vp.classList.add('drag'); }
+  else { cur = { mark: tool, w: Math.max(4, 3 / view.z), pts: [toBoard(e)] }; marks.push(cur); }
+};
+vp.onpointermove = e => {
+  if (drag) { view.x = e.clientX - drag.x; view.y = e.clientY - drag.y; apply(); }
+  else if (cur) { cur.pts.push(toBoard(e)); drawInk(); }
+};
+vp.onpointerup = () => { if (cur) save(); drag = cur = null; vp.classList.remove('drag'); };
+vp.addEventListener('wheel', e => {
+  e.preventDefault();
+  const f = Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), z = Math.min(2, Math.max(.02, view.z * f));
+  view.x = e.clientX - (e.clientX - view.x) * z / view.z; view.y = e.clientY - (e.clientY - view.y) * z / view.z; view.z = z; apply();
+}, { passive: false });
+addEventListener('keydown', e => { const t = { h: 'hand', l: 'like', d: 'dislike' }[e.key]; if (t) setTool(t); if (e.key === 'f') fit(); if ((e.metaKey || e.ctrlKey) && e.key === 'z') { marks.pop(); save(); } });
+fit(); drawInk();
+</script>
+</body>
+</html>
