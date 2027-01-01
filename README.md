@@ -81,10 +81,23 @@ The six GitHub skills share guidance kept in `skills/Github/references/`. Each s
 generated copy in its own `references/` folder, including the linked workflows, so it can be
 installed alone and works when this repository is private. Edit only the shared originals and each
 `SKILL.md`, then run the pairing script with `--write`. Changes reach a computer when its skills are
-updated there.
+updated there. `update-my-skills` refreshes only `~/.agents/skills` and the global Codex
+instructions, so re-import UAM skills and re-copy any skill folders you installed by hand.
 
-In UAM, import the `skills/` directory so each skill keeps its supporting files. A `.uam` file
+In UAM, import the `skills/` directory so each skill keeps its supporting files. Keep that clone in
+place, because UAM reads the files from it at launch. After pulling changes, import again and choose
+Replace existing. A `.uam` file
 imported alone contains only the instruction body, without the shared guidance.
+
+### Before making this repository private
+
+Older versions of the GitHub skills load their rules, including the approval policy, from public
+URLs. They would lose those rules if the repository became private before they were updated.
+
+1. Update every computer, UAM library and hand-copied install while the repository is still public.
+2. Check that each install has `github-create-pr/references/action-policy.md`.
+3. Sign Git in to GitHub on each computer, for example with `gh auth login` and `gh auth setup-git`.
+4. Make the repository private, then run `update-my-skills` on each computer to prove it has access.
 
 ## Maintain paired formats
 

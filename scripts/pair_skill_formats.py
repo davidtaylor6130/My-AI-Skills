@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 GITHUB = SKILLS / "Github"
+GENERATED = "<!-- Generated from "
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 LIVE_LINK = "raw.githubusercontent.com/davidtaylor6130/My-AI-Skills"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -188,13 +189,15 @@ def expected_bundle() -> dict[str, str]:
 
 
 def generated_note(source: Path) -> str:
-    return f"<!-- Generated from {source.relative_to(ROOT).as_posix()}; edit that file instead. -->\n\n"
+    return f"{GENERATED}{source.relative_to(ROOT).as_posix()}; edit that file instead. -->\n\n"
 
 
 def bundle_differences(references: Path, bundle: dict[str, str]) -> tuple[list[str], list[str]]:
-    """Return the changed or missing files, then the files that should not be there."""
+    """Return the changed or missing files, then unexpected files. Hidden files are ignored."""
     present = {
-        path.relative_to(references).as_posix() for path in references.rglob("*") if path.is_file()
+        path.relative_to(references).as_posix()
+        for path in references.rglob("*")
+        if path.is_file() and not path.name.startswith(".")
     }
     changed = [
         name
@@ -208,15 +211,18 @@ def sync_bundles() -> None:
     bundle = expected_bundle()
     for manifest in sorted(GITHUB.glob("*/SKILL.md")):
         references = manifest.parent / "references"
-        changed, stale = bundle_differences(references, bundle)
+        changed, unexpected = bundle_differences(references, bundle)
         for name in changed:
             target = references / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(bundle[name], encoding="utf-8")
-        for name in stale:
-            (references / name).unlink()
-        if changed or stale:
-            print(f"bundle {references.relative_to(ROOT)}: {len(changed)} written, {len(stale)} removed")
+            print(f"bundle {target.relative_to(ROOT)}")
+        for name in unexpected:
+            stale = references / name
+            # Only remove this script's own output; validation reports anything else.
+            if stale.read_bytes().startswith(GENERATED.encode()):
+                stale.unlink()
+                print(f"remove {stale.relative_to(ROOT)}")
 
 
 def validate_github() -> list[str]:
@@ -224,9 +230,14 @@ def validate_github() -> list[str]:
     bundle = expected_bundle()
     for manifest in sorted(GITHUB.glob("*/SKILL.md")):
         references = manifest.parent / "references"
-        changed, stale = bundle_differences(references, bundle)
-        for name in changed + stale:
+        changed, unexpected = bundle_differences(references, bundle)
+        for name in changed:
             errors.append(f"{(references / name).relative_to(ROOT)} is out of date; run with --write")
+        for name in unexpected:
+            errors.append(
+                f"{(references / name).relative_to(ROOT)} is not a shared reference; "
+                "run with --write to remove old generated files, or move your own file elsewhere"
+            )
     for document in sorted(GITHUB.rglob("*.md")):
         text = document.read_text(encoding="utf-8")
         if LIVE_LINK in text:
