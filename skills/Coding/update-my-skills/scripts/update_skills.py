@@ -22,7 +22,7 @@ AGENT_END = "<!-- END: My AI Skills agents/Agent.md (managed) -->"
 
 def git(*args: str, capture: bool = False) -> str:
     # Fail instead of waiting for a sign-in nobody can complete in an agent's terminal.
-    environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
+    environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "", "GCM_INTERACTIVE": "never"}
     result = subprocess.run(
         ["git", *args], check=True, text=True, capture_output=capture, env=environment
     )

@@ -95,7 +95,7 @@ Older versions of the GitHub skills load their rules, including the approval pol
 URLs. They would lose those rules if the repository became private before they were updated.
 
 1. Update every computer, UAM library and hand-copied install while the repository is still public.
-2. Check that each install has `github-create-pr/references/action-policy.md`.
+2. Check that every installed GitHub skill has its own `references/action-policy.md`.
 3. Sign Git in to GitHub on each computer, for example with `gh auth login` and `gh auth setup-git`.
 4. Make the repository private, then run `update-my-skills` on each computer to prove it has access.
 
