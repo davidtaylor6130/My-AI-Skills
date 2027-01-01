@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pair every SKILL.md with a UAM file containing the same instructions."""
+"""Pair every SKILL.md with a UAM file and bundle the shared GitHub references."""
 
 from __future__ import annotations
 
@@ -12,6 +12,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
+GITHUB = SKILLS / "Github"
+GENERATED = "<!-- Generated from "
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+LIVE_LINK = "raw.githubusercontent.com/davidtaylor6130/My-AI-Skills"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -169,8 +173,86 @@ def sync_pairs(write: bool) -> None:
             uam.write_text(f"---\n{updated_header}\n---\n\n{skill_body}", encoding="utf-8")
 
 
-def validate() -> list[str]:
+def expected_bundle() -> dict[str, str]:
+    """Return the shared files every GitHub skill carries, keyed by path inside references/."""
+    bundle: dict[str, str] = {}
+    for source in sorted((GITHUB / "references").glob("*.md")):
+        body = re.sub(
+            r"\]\(\.\./([a-z0-9-]+)/SKILL\.md", r"](workflows/\1.md", source.read_text(encoding="utf-8")
+        )
+        bundle[source.name] = generated_note(source) + body
+    for source in sorted(GITHUB.glob("*/SKILL.md")):
+        body = split_document(source)[1]
+        body = body.replace("](references/workflows/", "](").replace("](references/", "](../")
+        bundle[f"workflows/{source.parent.name}.md"] = generated_note(source) + body
+    return bundle
+
+
+def generated_note(source: Path) -> str:
+    return f"{GENERATED}{source.relative_to(ROOT).as_posix()}; edit that file instead. -->\n\n"
+
+
+def bundle_differences(references: Path, bundle: dict[str, str]) -> tuple[list[str], list[str]]:
+    """Return the changed or missing files, then unexpected files. Hidden files are ignored."""
+    present = {
+        path.relative_to(references).as_posix()
+        for path in references.rglob("*")
+        if path.is_file() and not path.name.startswith(".")
+    }
+    changed = [
+        name
+        for name, text in bundle.items()
+        if name not in present or (references / name).read_text(encoding="utf-8") != text
+    ]
+    return changed, sorted(present - bundle.keys())
+
+
+def sync_bundles() -> None:
+    bundle = expected_bundle()
+    for manifest in sorted(GITHUB.glob("*/SKILL.md")):
+        references = manifest.parent / "references"
+        changed, unexpected = bundle_differences(references, bundle)
+        for name in changed:
+            target = references / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(bundle[name], encoding="utf-8")
+            print(f"bundle {target.relative_to(ROOT)}")
+        for name in unexpected:
+            stale = references / name
+            # Only remove this script's own output; validation reports anything else.
+            if stale.read_bytes().startswith(GENERATED.encode()):
+                stale.unlink()
+                print(f"remove {stale.relative_to(ROOT)}")
+
+
+def validate_github() -> list[str]:
     errors: list[str] = []
+    bundle = expected_bundle()
+    for manifest in sorted(GITHUB.glob("*/SKILL.md")):
+        references = manifest.parent / "references"
+        changed, unexpected = bundle_differences(references, bundle)
+        for name in changed:
+            errors.append(f"{(references / name).relative_to(ROOT)} is out of date; run with --write")
+        for name in unexpected:
+            errors.append(
+                f"{(references / name).relative_to(ROOT)} is not a shared reference; "
+                "run with --write to remove old generated files, or move your own file elsewhere"
+            )
+    for document in sorted(GITHUB.rglob("*.md")):
+        text = document.read_text(encoding="utf-8")
+        if LIVE_LINK in text:
+            errors.append(f"{document.relative_to(ROOT)} links to the live repository")
+        for target in LINK.findall(text):
+            path = target.split("#", 1)[0]
+            if not path or path.startswith("/") or "://" in path:
+                continue
+            if not (document.parent / path).is_file():
+                errors.append(f"{document.relative_to(ROOT)} has a broken link: {target}")
+    return errors
+
+
+def validate() -> list[str]:
+    errors: list[str] = validate_github()
     manifests = sorted(SKILLS.rglob("SKILL.md"))
     uams = sorted(SKILLS.rglob("*.uam"))
     for manifest in manifests:
@@ -200,7 +282,7 @@ def validate() -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true", help="create and normalize missing pairs")
+    parser.add_argument("--write", action="store_true", help="create and sync pairs and GitHub reference bundles")
     args = parser.parse_args()
 
     if args.write:
@@ -209,6 +291,7 @@ def main() -> int:
             normalize_standard_folder(manifest, True)
         create_missing_pairs(True)
         sync_pairs(True)
+        sync_bundles()
 
     errors = validate()
     if errors:

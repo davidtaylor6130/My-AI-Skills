@@ -1,11 +1,11 @@
 # Publishing text and visual evidence
 
-Read [the action policy](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/action-policy.md)
+Read [the action policy](action-policy.md)
 before any remote write, including attachment upload. Prepare the complete text and files locally
 first. These mechanics apply to issues, PRs, comments and release notes; they do not grant approval.
-For a PR, first satisfy [the GitHub repository/root prerequisite](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/repository-context.md#github-publication-prerequisite); confirmed absence waits for a human
+For a PR, first satisfy [the GitHub repository/root prerequisite](repository-context.md#github-publication-prerequisite); confirmed absence waits for a human
 re-trigger, rather than automatic checks or publication of the missing root.
-Complete the task's required reviews under [the review workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/review-workflow.md) before publication effects.
+Complete the task's required reviews under [the review workflow](review-workflow.md) before publication effects.
 Review blocked by usage limits stays pending; draft status does not bypass it.
 
 ## Markdown and exact text
@@ -53,7 +53,7 @@ gh release edit <approved-tag> --repo <owner/repo> --verify-tag --draft=false
 ```
 
 Recheck the remote tag target before publishing an existing draft. For a prerelease exception,
-follow [the versioning confirmations](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/versioning.md),
+follow [the versioning confirmations](versioning.md),
 including the separate final publication confirmation. Connector/browser operations must enforce
 the same approved state and existing-tag/target checks. See the
 [release create manual](https://cli.github.com/manual/gh_release_create) and

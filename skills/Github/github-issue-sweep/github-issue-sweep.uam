@@ -4,7 +4,7 @@ title: "GitHub Issue Sweep"
 maker: David Taylor
 review: "Triage a scoped GitHub backlog or investigate untracked product problems, then prepare evidence-based, deduplicated issue proposals. Use for issue sweeps, backlog review and repository issue discovery. Exclude implementation and automatic tracker cleanup."
 dateCreated: 2026-08-20T21:57:36Z
-dateUpdated: 2026-10-23T21:32:50Z
+dateUpdated: 2027-01-01T19:29:01Z
 favorite: false
 sourceProvider: Standard Skill
 sourcePath: skills/Github/github-issue-sweep/github-issue-sweep.uam
@@ -14,8 +14,8 @@ group: Github
 
 # GitHub Issue Sweep
 
-Fetch [the live-reference entry guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/using-references.md), then follow its shared context
-and action policy. Use [the shared issue workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/issue-workflow.md) for evidence, duplicates,
+Read [the shared guidance entry guide](references/using-references.md), then follow its shared context
+and action policy. Use [the shared issue workflow](references/issue-workflow.md) for evidence, duplicates,
 repository-owned labels and any proposed tracker changes.
 
 ## Choose the useful scope
@@ -36,7 +36,7 @@ For untracked problems, follow the selected product behaviour through current co
 and safe runtime checks. Investigate concrete failures, missing agreed behaviour and consequential
 maintenance problems. Use history when it answers a specific question. Comments can be leads;
 a marker or stylistic preference alone is not an issue. Do not change the working tree as part of
-this sweep; hand an implementation request to [Fix Issue](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/github-fix-issue/SKILL.md) instead.
+this sweep; hand an implementation request to [Fix Issue](references/workflows/github-fix-issue.md) instead.
 
 For each candidate, record the affected area, user impact, evidence source, reproduction status,
 confidence and the next useful action. Separate confirmed defects, reported failures, feature
@@ -47,7 +47,7 @@ do not automatically close stale reports, post comments, change labels or assign
 ## Present a reviewable result
 
 Show a concise candidate list with evidence links, duplicate decisions and proposed next actions.
-For new issues, prepare full bodies using [the issue format](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/issue-format.md). For edits or
+For new issues, prepare full bodies using [the issue format](references/issue-format.md). For edits or
 comments, show the exact proposed changes. Apply the shared issue/publishing approval workflow to
 only the items David selects. Return the real URLs, skipped items and coverage/reproduction limits.
 

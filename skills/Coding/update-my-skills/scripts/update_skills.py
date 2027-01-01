@@ -21,8 +21,10 @@ AGENT_END = "<!-- END: My AI Skills agents/Agent.md (managed) -->"
 
 
 def git(*args: str, capture: bool = False) -> str:
+    # Fail instead of waiting for a sign-in nobody can complete in an agent's terminal.
+    environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "", "GCM_INTERACTIVE": "never"}
     result = subprocess.run(
-        ["git", *args], check=True, text=True, capture_output=capture
+        ["git", *args], check=True, text=True, capture_output=capture, env=environment
     )
     return result.stdout.strip() if capture else ""
 
@@ -174,6 +176,12 @@ def main() -> int:
         commit = git("-C", str(checkout), "rev-parse", "--short", "HEAD", capture=True)
     except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
+        if isinstance(error, subprocess.CalledProcessError):
+            print(
+                "If GitHub refused access, sign in on this computer with an account that can read "
+                "the repository: gh auth login, then gh auth setup-git.",
+                file=sys.stderr,
+            )
         return 1
 
     print(f"Installed {count} skills from {commit}.")

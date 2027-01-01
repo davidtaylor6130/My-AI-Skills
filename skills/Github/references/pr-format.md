@@ -1,6 +1,6 @@
 # Pull request format
 
-Read [the shared writing guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/writing-guide.md) for prose, evidence, review, factual model/app/harness
+Read [the shared writing guide](writing-guide.md) for prose, evidence, review, factual model/app/harness
 attribution and text publication. Use this PR structure unless David requests another format.
 Repository templates may add required fields. Keep the description proportional to the change.
 
@@ -26,7 +26,7 @@ Examples: `fix(parser): reject incomplete configuration records` and
    failing before the fix and passing after it. Performance claims need measured before/after values
    for the same workload and budgets. State relevant failures or unrun checks; link detailed evidence
    rather than pasting logs. A compact metrics table belongs here when useful.
-4. **Review.** Use [the review workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/review-workflow.md)'s compact agent/iteration summary and one
+4. **Review.** Use [the review workflow](review-workflow.md)'s compact agent/iteration summary and one
    line per reviewer with actual suggestion/implementation counts. Keep detailed findings in the
    review records. Required review must be complete before publication.
 5. **Creation and submission.** Name the actual implementation model/environment and the model

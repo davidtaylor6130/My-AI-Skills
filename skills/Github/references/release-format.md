@@ -1,6 +1,6 @@
 # Release notes format
 
-Read [the shared writing guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/writing-guide.md) for prose, evidence, review, factual model/app/harness
+Read [the shared writing guide](writing-guide.md) for prose, evidence, review, factual model/app/harness
 attribution and text publication. Preserve the project's version/tag scheme and release title,
 such as `<version> — <short title>`; do not apply PR title syntax to versions or tags.
 
@@ -18,7 +18,7 @@ Release notes must cover:
 6. **Proof.** Record actual validation and results for the selected release revision, including
    version consistency, packaging/runtime checks when performed, and material failures or unrun
    checks. Linked PR checks establish only what they tested; do not relabel them as release checks.
-7. **Review.** Use [the review workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/review-workflow.md)'s compact agent/iteration summary and per-agent
+7. **Review.** Use [the review workflow](review-workflow.md)'s compact agent/iteration summary and per-agent
    suggestion/implementation counts. Distinguish review of individual changes from review of this
    release candidate or its notes; complete required coverage before publication.
 8. **Creation and publication.** Record implementation contributors/models and environments where
@@ -28,6 +28,6 @@ Release notes must cover:
 
 Keep the notes proportionate. Link detailed validation and provenance when available rather than
 copying every PR body. Preserve an existing `CHANGELOG.md` format when adding the release entry;
-do not paste GitHub-specific attribution blocks into it by default. Use [David's versioning rules](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/versioning.md)
-for version selection and publication exceptions, and [the publishing workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/publishing.md)
+do not paste GitHub-specific attribution blocks into it by default. Use [David's versioning rules](versioning.md)
+for version selection and publication exceptions, and [the publishing workflow](publishing.md)
 for exact notes, approval and verification. The release workflow owns target/tag preparation.

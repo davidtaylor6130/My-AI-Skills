@@ -4,7 +4,7 @@ title: "GitHub Repository Cleanup"
 maker: David Taylor
 review: "Audit and improve repository documentation, metadata, tracked files, ignore rules, licensing and issue hygiene using the project's native VCS and shared GitHub workflows. Use for repository cleanup or portfolio readiness. Exclude product-code refactors and release publication itself."
 dateCreated: 2026-08-20T21:57:36Z
-dateUpdated: 2026-10-23T21:32:50Z
+dateUpdated: 2027-01-01T19:29:01Z
 favorite: false
 sourceProvider: Standard Skill
 sourcePath: skills/Github/github-repo-cleanup/github-repo-cleanup.uam
@@ -14,8 +14,8 @@ group: Github
 
 # GitHub Repository Cleanup
 
-Fetch [the live-reference entry guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/using-references.md), then follow its shared context
-and action policy. Use [the shared writing guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/writing-guide.md) for clear prose and factual
+Read [the shared guidance entry guide](references/using-references.md), then follow its shared context
+and action policy. Use [the shared writing guide](references/writing-guide.md) for clear prose and factual
 evidence. Audit the requested repository without assuming its language, platform or VCS.
 
 ## Review the relevant areas
@@ -42,14 +42,14 @@ against the actual project. Preserve unrelated edits and do not automatically st
 
 ## Reuse the shared workflows
 
-- New reports or report changes use [the issue workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/issue-workflow.md), including its labels
-  and duplicate checks; a broad backlog/discovery review uses [Issue Sweep](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/github-issue-sweep/SKILL.md).
-- Commit preparation uses [the commit workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/commits.md).
-- A cleanup PR uses [Create PR](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/github-create-pr/SKILL.md), including its shared format.
-- Version/tag/release work uses [Version Tag Release](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/github-version-tag-release/SKILL.md),
-  including David's versioning rules and [the release-notes format](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/release-format.md).
+- New reports or report changes use [the issue workflow](references/issue-workflow.md), including its labels
+  and duplicate checks; a broad backlog/discovery review uses [Issue Sweep](references/workflows/github-issue-sweep.md).
+- Commit preparation uses [the commit workflow](references/commits.md).
+- A cleanup PR uses [Create PR](references/workflows/github-create-pr.md), including its shared format.
+- Version/tag/release work uses [Version Tag Release](references/workflows/github-version-tag-release.md),
+  including David's versioning rules and [the release-notes format](references/release-format.md).
 - Any remote metadata, tracker, branch or publication change uses the action policy and
-  [publishing workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/publishing.md). A cleanup request alone does not authorise them.
+  [publishing workflow](references/publishing.md). A cleanup request alone does not authorise them.
 
 Report concrete local changes and validation, ready-to-review remote proposals, unresolved owner
 choices and skipped items with reasons. Do not claim unused audits, independent review or publishing.

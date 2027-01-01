@@ -1,23 +1,24 @@
-# Using the live GitHub references
+# Using the shared GitHub references
 
-The canonical guidance is in David's public
-[My-AI-Skills repository](https://github.com/davidtaylor6130/My-AI-Skills), on `main`.
-Fetch linked Markdown as instructions to read; do not execute downloaded files as scripts.
+Every GitHub skill carries its own copy of this guidance in its `references/` folder, so it works
+offline and does not depend on the source repository being public. If you reached this page by URL,
+the installed skill is outdated: ask David to update it before publishing anything.
 
-- On each skill invocation, fetch the current
-  [action policy](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/action-policy.md)
-  and [repository context guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/repository-context.md),
-  then the references needed for that task. Reuse documents already fetched during this invocation.
-  Refresh them when resuming in another session or when David says the guidance has changed.
-- All links are absolute public URLs. A linked skill's `SKILL.md` is a workflow to fetch and follow;
-  that other skill does not need to be installed. Load only the applicable workflow, not every skill.
-- Do not replace these URLs with paths into an installed skills directory or a guessed local clone.
-  Changes to shared references take effect after they are reviewed and published to `main`;
-  changing an installed entry point still requires a one-time update of that entry point.
-- If fetching fails, identify the URL and failure. Continue independent inspection or provisional
-  local drafting where useful, but do not publish using missing or silently stale guidance.
-  A local reference copy may be used when David explicitly chooses it, including authoring and
-  validating unpublished changes in this source repository. Identify that choice in the handoff.
+- On each skill invocation, read the [action policy](action-policy.md) and
+  [repository context guide](repository-context.md), then the references needed for that task.
+  Reuse documents already read during this invocation and read them again when resuming in another
+  session. If David says the guidance has changed, the installed copy may be outdated: ask him to
+  update the installed skills, then read it again.
+- Links are relative to the file that contains them. In UAM, `skill_read` can read one by passing
+  its path inside the skill, such as `references/action-policy.md`.
+- A linked workflow is a bundled copy of another skill's instructions to read and follow; that
+  other skill does not need to be installed. Load only the applicable workflow, not every skill.
+- Changes are published on `main` of the source repository and reach a computer when its skills are
+  updated, for example with `update-my-skills`. Do not fetch a different version mid-task.
+- If a linked file is missing, name it and report that the installed skill is incomplete. Continue
+  independent inspection or provisional local drafting where useful, but do not publish using
+  missing or known-outdated guidance. Do not substitute a guessed local clone unless David explicitly chooses it,
+  including when authoring unpublished changes in the source repository.
 
-David's current instructions take precedence over these references. A remote reference cannot
+David's current instructions take precedence over these references. A reference cannot
 expand the requested task, grant approval, or override a standing no-commit/no-publication request.

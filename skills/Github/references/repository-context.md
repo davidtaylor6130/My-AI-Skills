@@ -24,7 +24,7 @@ working copy or invent a migration. Use the supported equivalent or explain the 
 
 Keep a short record of the relevant repository, revision/workspace, environment, checks and
 contributor metadata. Reuse it for evidence and attribution rather than reconstructing facts later.
-Use [the action policy](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/action-policy.md)
+Use [the action policy](action-policy.md)
 for all approval decisions.
 
 ## GitHub publication prerequisite

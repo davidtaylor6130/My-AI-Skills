@@ -74,7 +74,7 @@ resume. Do not claim a retry has been scheduled unless a tool confirmed it. A mi
 does not open the publication gate.
 
 These automatic retries apply to reviewer availability. A missing GitHub repository/root follows
-[the separate human-triggered prerequisite](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/repository-context.md#github-publication-prerequisite), with no automatic polling or scheduled root checks.
+[the separate human-triggered prerequisite](repository-context.md#github-publication-prerequisite), with no automatic polling or scheduled root checks.
 
 ## Publication gate
 
@@ -84,7 +84,7 @@ review cannot be bypassed by choosing draft status or putting the failure in the
 request to open a PR does not waive the selected review requirements. Existing PRs remain pending;
 do not automatically close, delete, downgrade or merge them as a response to a usage failure.
 
-David's explicit approval under [the action policy](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/action-policy.md)
+David's explicit approval under [the action policy](action-policy.md)
 is still required for each remote effect. Completing review does not itself approve publication.
 
 ## Compact review block
