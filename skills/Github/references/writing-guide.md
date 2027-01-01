@@ -24,7 +24,7 @@ metadata, topics or licence text; preserve established README and changelog stru
   performance measurements, acceptance or independent validation.
 - Keep synthetic checks, real runtime/platform checks and user acceptance distinct. Passing tests
   do not establish independent review or David's acceptance.
-- Use [the review workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/review-workflow.md) for agent/iteration counts, per-agent
+- Use [the review workflow](review-workflow.md) for agent/iteration counts, per-agent
   suggestions and implemented changes, reviewer selection, follow-up rounds and usage-limit waits.
   Keep self-review separate. Missing required review blocks publication; it is not just a body caveat.
 - Use visual evidence only for graphical or visible interaction behaviour when it helps assess
@@ -66,5 +66,5 @@ Keep attribution in these role lines. Do not add a separate `Generated with` or 
 
 ## Publication mechanics
 
-Read [the shared publishing workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/publishing.md) for exact Markdown files,
+Read [the shared publishing workflow](publishing.md) for exact Markdown files,
 real newlines, image/video uploads, approval, verification and partial-failure recovery.

@@ -1,6 +1,6 @@
 # Preparing a commit
 
-Use [the action policy](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/action-policy.md)
+Use [the action policy](action-policy.md)
 for approval. A request to fix, clean up or prepare a PR does not by itself approve a commit.
 
 Inspect the complete proposed diff, select only task-owned files and show David the exact scope

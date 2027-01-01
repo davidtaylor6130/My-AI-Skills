@@ -27,7 +27,7 @@ version. Confirm the exact exception at version selection, check the validated c
 immediately before the tag push, and obtain a separate final confirmation before release publication
 with the actual tag, notes and assets visible. A tag-only exception does not approve a later release.
 Silence or a general release request is not a response. Other remote actions, including draft release
-creation and asset uploads, still follow [the action policy](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/action-policy.md).
+creation and asset uploads, still follow [the action policy](action-policy.md).
 
 ## Version inventory and release target
 
@@ -41,8 +41,8 @@ Recheck after edits. Explain remaining old-version matches and verify enough of 
 and packaging to establish which version will actually ship. Record unrun checks as gaps. A release
 identifier that disagrees with its app/package version is not ready to publish.
 
-If a version change is needed, use [the commit workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/commits.md)
-and, when a PR is needed, [Create PR](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/github-create-pr/SKILL.md).
+If a version change is needed, use [the commit workflow](commits.md)
+and, when a PR is needed, [Create PR](../github-create-pr/SKILL.md).
 Wait for the approved integration into the agreed release branch. Do not auto-merge or tag a local
 unmerged bump. Confirm the exact target revision and its remote availability before preparing the
 release; a later README/version edit changes that candidate and requires renewed validation.

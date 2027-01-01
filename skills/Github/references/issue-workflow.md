@@ -1,8 +1,8 @@
 # Preparing and filing issues
 
-Use [repository context](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/repository-context.md),
-[the issue format](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/issue-format.md)
-and [the action policy](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/action-policy.md).
+Use [repository context](repository-context.md),
+[the issue format](issue-format.md)
+and [the action policy](action-policy.md).
 Keep one issue per independently actionable problem or request.
 
 ## Establish evidence and duplicates
@@ -44,10 +44,10 @@ Show concrete titles, complete bodies, proposed labels, duplicate decisions and 
 For a batch, present a bounded item list; David can approve that exact batch, select items or revise
 them. Do not use a generic "file everything found" default as approval.
 
-Use [the shared publishing mechanics](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/publishing.md)
+Use [the shared publishing mechanics](publishing.md)
 for approval, Markdown files, media upload, verification and failure recovery. With `gh`, use
 `--label` at creation and `--add-label` for an issue edit; verify supported flags before use.
 Return the actual created/updated URLs and a concise list of skipped or unresolved items. No commit
 or implementation is needed to file an issue. If fixing the report is requested too, follow the
-[Fix Issue workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/github-fix-issue/SKILL.md)
+[Fix Issue workflow](../github-fix-issue/SKILL.md)
 as that separate authorised scope.

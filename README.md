@@ -15,7 +15,7 @@
 
 ## Repository structure
 
-Public content lives in `agents/` and `skills/`. The `scripts/` directory contains only the format pairing tool.
+Public content lives in `agents/` and `skills/`. The `scripts/` directory contains only the format pairing and guidance bundling tool.
 
 ```text
 My-AI-Skills/
@@ -71,20 +71,24 @@ The five files in `agents/` use UAM's native agent schema: `version`, `name`, `d
 
 Copy the set into the `agents/` directory under UAM's configured data root for global use, or into a project's `.uam/agents/` directory for workspace use. Keep the filenames as supplied. Declared delegates must be present in UAM's catalog; remove references to agents you choose not to install. Read-only, web research, and n8n use `mode: both` so they can be selected directly or called as delegates. The Review Agent is `subagent` only; the general agent is `primary`.
 
-The `skills` lists are allowlists for UAM-control, not just installation hints. Each skill or delegate list accepts at most 16 IDs; swap entries rather than appending beyond that limit. The general agent includes five of the six GitHub workflows; `github-create-pr` is available by following its linked live instructions. To invoke it directly through UAM-control, swap it into the allowlist. The Review Agent includes release-exposure audits. Other specialised skills must be approved in the relevant role before using them through UAM-control. Install listed skills through UAM's Library or Central Setup; the instruction text selects which to use. The n8n agent's eight specialist skills and n8n connection are separate prerequisites and are not included in this repository.
+The `skills` lists are allowlists for UAM-control, not just installation hints. Each skill or delegate list accepts at most 16 IDs; swap entries rather than appending beyond that limit. The general agent includes five of the six GitHub workflows; `github-create-pr` is available through the workflow copy bundled with the others. To invoke it directly through UAM-control, swap it into the allowlist. The Review Agent includes release-exposure audits. Other specialised skills must be approved in the relevant role before using them through UAM-control. Install listed skills through UAM's Library or Central Setup; the instruction text selects which to use. The n8n agent's eight specialist skills and n8n connection are separate prerequisites and are not included in this repository.
 
 Specialists do not automatically inherit `Agent.md`. To share David's preferences across roles, supply its Markdown instruction body through UAM's central instructions as well as installing the agent. Its shared-guidance clause preserves each selected specialist's narrower role and access boundary. The skills-sync script also copies only that body into global Codex instructions.
 
-## Live GitHub workflow guidance
+## Shared GitHub workflow guidance
 
-The GitHub skills fetch shared guidance from this public repository's `main` branch. Install only
-those skills you need; linked workflows and references do not need separate installation. After the
-updated entry points are installed once, reviewed changes to shared references take effect when
-published here, without reinstalling every skill. Entry-point changes still need an update/sync.
+The six GitHub skills share guidance kept in `skills/Github/references/`. Each skill carries a
+generated copy in its own `references/` folder, including the linked workflows, so it can be
+installed alone and works when this repository is private. Edit only the shared originals and each
+`SKILL.md`, then run the pairing script with `--write`. Changes reach a computer when its skills are
+updated there.
+
+In UAM, import the `skills/` directory so each skill keeps its supporting files. A `.uam` file
+imported alone contains only the instruction body, without the shared guidance.
 
 ## Maintain paired formats
 
-The script uses Python 3 and has no third-party dependencies.
+The script also refreshes the bundled GitHub guidance. It uses Python 3 and has no third-party dependencies.
 
 ```bash
 # Check every pair

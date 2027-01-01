@@ -1,6 +1,6 @@
 # Issue format
 
-Read [the shared writing guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/writing-guide.md) for prose, evidence, review, factual model/app/harness
+Read [the shared writing guide](writing-guide.md) for prose, evidence, review, factual model/app/harness
 attribution and text publication. Use this structure for reports and requests unless David asks
 otherwise. Repository templates may add fields. An issue describes work to assess or do; it does
 not imply that a fix, test pass or acceptance has already happened.
@@ -35,7 +35,7 @@ title type is separate from labels; use the shared issue workflow's repository-o
 5. **Acceptance criteria, when useful.** List observable outcomes that would resolve the report or
    satisfy the request. Keep future checks unchecked. Do not turn a preferred implementation into
    a requirement unless agreed.
-6. **Review.** Use [the review workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/review-workflow.md)'s compact counts and per-agent lines when
+6. **Review.** Use [the review workflow](review-workflow.md)'s compact counts and per-agent lines when
    independent report review occurred. Otherwise state the actual triage/self-review status.
    Distinguish reviewing a report from reproducing a bug or reviewing a fix.
 7. **Preparation and filing.** Name the actual model drafting/filing on behalf of David Taylor,
@@ -44,7 +44,7 @@ title type is separate from labels; use the shared issue workflow's repository-o
 
 Scale the structure to the report. Combine short fields; omit inapplicable sections. If essential
 details are missing, record the gap or ask a focused question. Do not fabricate facts to fill a
-template. Use [the shared issue workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/issue-workflow.md) for duplicate
+template. Use [the shared issue workflow](issue-workflow.md) for duplicate
 search, repository-owned labels and the concrete filing decision.
 
 ## Body pattern

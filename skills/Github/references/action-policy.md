@@ -7,7 +7,7 @@ and explicitly approve the concrete result before anything is sent to or changed
 
 Proceed with relevant read-only inspection, reversible local edits, tests and isolated local work
 within the requested scope. Preserve unrelated changes. Use the
-[commit workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/commits.md)
+[commit workflow](commits.md)
 for local commits; a standing no-commit instruction takes precedence. Destructive or difficult-to-undo
 local actions need an explicitly reviewed plan and approval too.
 
@@ -25,7 +25,7 @@ scope, destination, files or effects require renewed review. A generic goal, "fi
 or an old approved template is not approval of a new unseen artifact. Approval for one stage does
 not authorise later merges, publication or acceptance.
 
-Approval does not complete a missing required review. Apply [the review workflow](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/review-workflow.md)'s publication
+Approval does not complete a missing required review. Apply [the review workflow](review-workflow.md)'s publication
 gate, including its wait/resume rules, before approved publication or merge actions.
 
 Finish all authorised preparation and validation before asking for approval. State what is ready,
@@ -37,6 +37,6 @@ inspect command semantics so implicit pushes, uploads or state changes do not by
 
 ## GitHub writing
 
-For GitHub descriptions, read [the shared writing guide](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/writing-guide.md) and the applicable
-[PR](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/pr-format.md), [issue](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/issue-format.md) or [release](https://raw.githubusercontent.com/davidtaylor6130/My-AI-Skills/main/skills/Github/references/release-format.md) format. These govern
+For GitHub descriptions, read [the shared writing guide](writing-guide.md) and the applicable
+[PR](pr-format.md), [issue](issue-format.md) or [release](release-format.md) format. These govern
 prose, evidence, review and factual model/app/harness attribution; they do not authorise publication.
